@@ -51,9 +51,8 @@ jobs:
       - id: meta
         uses: docker/metadata-action@v5
         with:
-          # Fixed names, not github.repository: after the repo was renamed to Untrace that started
-          # publishing to ghcr.io/elliottmarter/untrace, so the documented account-cleanup image
-          # (which existing installs and the Unraid template pull) stopped getting updates.
+          # untrace is the main name. account-cleanup (the name before the rename) still gets every
+          # build so existing installs and Unraid templates that pull it keep updating.
           images: |
             ghcr.io/elliottmarter/account-cleanup
             ghcr.io/elliottmarter/untrace

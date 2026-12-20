@@ -43,7 +43,7 @@ deleting the ones you no longer need — a little at a time.
 ## Run it
 
 ```bash
-docker run -d --name untrace -p 8080:8080 -v untrace:/data -e TZ=Europe/London -e APP_USERNAME=me -e APP_PASSWORD=pick-a-password --restart unless-stopped ghcr.io/elliottmarter/account-cleanup:latest
+docker run -d --name untrace -p 8080:8080 -v untrace:/data -e TZ=Europe/London -e APP_USERNAME=me -e APP_PASSWORD=pick-a-password --restart unless-stopped ghcr.io/elliottmarter/untrace:latest
 ```
 
 Change the username and password first: the container won't start without them. Then open
@@ -66,7 +66,7 @@ host folder. Re-importing a newer export is safe — existing accounts keep thei
 1. Open the Unraid terminal (`>_` icon, top right) and download the template:
 
    ```bash
-   wget -O /boot/config/plugins/dockerMan/templates-user/my-untrace.xml https://raw.githubusercontent.com/elliottmarter/account-cleanup/main/unraid/account-cleanup.xml
+   wget -O /boot/config/plugins/dockerMan/templates-user/my-untrace.xml https://raw.githubusercontent.com/elliottmarter/Untrace/main/unraid/untrace.xml
    ```
 
 2. Go to **Docker → Add Container**, pick **untrace** from the *Template* dropdown,
@@ -78,15 +78,16 @@ shows when a new version is available; click **Update** on the container to get 
 ### Updating
 
 ```bash
-docker pull ghcr.io/elliottmarter/account-cleanup:latest
+docker pull ghcr.io/elliottmarter/untrace:latest
 docker rm -f untrace
 ```
 
 then run the `docker run` command again (your data stays in the volume).
 
-> **Upgrading from Account Cleanup?** Untrace is the same app under a new name, and the image is
-> still `ghcr.io/elliottmarter/account-cleanup`. Existing containers keep working: just keep using
-> your current container name, volume and Unraid appdata path when you update. With Compose:
+> **Upgrading from Account Cleanup?** Untrace is the same app under a new name. The image is now
+> `ghcr.io/elliottmarter/untrace`; `ghcr.io/elliottmarter/account-cleanup` still gets every build, so
+> existing containers keep updating. To switch, change the image name and keep your current
+> container name, volume and Unraid appdata path. With Compose:
 `docker compose pull && docker compose up -d`.
 
 Version tags such as `:1.0.0` are published for tagged releases, if you'd rather pin a version.
