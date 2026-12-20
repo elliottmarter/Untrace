@@ -1,5 +1,5 @@
 # Bitwarden CLI (needs Node 22+), built in its own stage and copied in below.
-FROM node:22-bookworm-slim AS bw
+FROM node:25-bookworm-slim AS bw
 ARG BW_CLI_VERSION=2026.10.0
 RUN npm install -g --omit=dev "@bitwarden/cli@${BW_CLI_VERSION}" && npm cache clean --force
 
