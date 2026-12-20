@@ -1,6 +1,6 @@
 services:
   untrace:
-    image: ghcr.io/elliottmarter/account-cleanup:latest
+    image: ghcr.io/elliottmarter/untrace:latest
     # build: .                     # use this instead of image to build from source
     container_name: untrace
     ports:
